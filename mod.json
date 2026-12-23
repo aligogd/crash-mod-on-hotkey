@@ -1,0 +1,30 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "win": "2.209",
+    "mac": "2.209",
+    "android": "2.209"
+  },
+  "version": "v1.0.0",
+  "id": "usuario.panickey",
+  "name": "Panic Key",
+  "developer": "Usuario",
+  "description": "Cierra o crashea Geometry Dash al presionar una tecla configurable.",
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Activar tecla",
+      "default": true
+    },
+    "trigger-key": {
+      "type": "string",
+      "name": "Tecla (F9, F10, K)",
+      "default": "F9"
+    },
+    "hard-crash": {
+      "type": "bool",
+      "name": "Crash duro (en vez de abortar)",
+      "default": false
+    }
+  }
+}
