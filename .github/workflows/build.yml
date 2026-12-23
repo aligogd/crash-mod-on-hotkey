@@ -11,8 +11,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Geode CLI
-        uses: geode-sdk/setup-geode@v1
+      - name: Install Geode CLI
+        shell: pwsh
+        run: |
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/geode-sdk/cli/releases/latest"
+          $asset = $release.assets | Where-Object { $_.name -match "win.*\.zip$" } | Select-Object -First 1
+          if (-not $asset) { throw "No se encontró el ZIP de Geode CLI para Windows" }
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "geode-cli.zip"
+          Expand-Archive -Path "geode-cli.zip" -DestinationPath "geode-cli" -Force
+          $cliBin = Get-ChildItem -Path "geode-cli" -Recurse -Filter "geode.exe" | Select-Object -First 1
+          if (-not $cliBin) { throw "No se encontró geode.exe" }
+          Add-Content -Path $env:GITHUB_PATH -Value $cliBin.DirectoryName
 
       - name: Build
         run: geode build --platform win
