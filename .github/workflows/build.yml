@@ -23,6 +23,14 @@ jobs:
           if (-not $cliBin) { throw "No se encontró geode.exe" }
           Add-Content -Path $env:GITHUB_PATH -Value $cliBin.DirectoryName
 
+      - name: Setup Geode SDK
+        shell: pwsh
+        run: |
+          $sdkDir = "$env:RUNNER_TEMP\geode-sdk"
+          New-Item -ItemType Directory -Path $sdkDir -Force | Out-Null
+          geode sdk install --version latest --output $sdkDir
+          "GEODE_SDK=$sdkDir" | Out-File -FilePath $env:GITHUB_ENV -Append
+
       - name: Build
         run: geode build --platform win
 
