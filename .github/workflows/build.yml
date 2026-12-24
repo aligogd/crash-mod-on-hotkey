@@ -28,7 +28,7 @@ jobs:
         run: |
           $sdkDir = "$env:RUNNER_TEMP\geode-sdk"
           New-Item -ItemType Directory -Path $sdkDir -Force | Out-Null
-          geode sdk install --version latest --output $sdkDir
+          geode sdk install $sdkDir
           "GEODE_SDK=$sdkDir" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build
